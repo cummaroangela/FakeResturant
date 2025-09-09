@@ -1,0 +1,54 @@
+services:
+  mysql-db:
+    image: mysql:8.0
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: passwordmysql20221
+      MYSQL_DATABASE: videoteca_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./videoteca_dump.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - app-network
+
+  server-app:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: server-c
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql-db
+    environment:
+      - MYSQL_HOST=mysql-db
+      - MYSQL_PORT=3306
+      - MYSQL_USER=root
+      - MYSQL_PASSWORD=passwordmysql20221
+      - MYSQL_DATABASE=videoteca_db
+    networks:
+      - app-network
+
+  client-app:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: client-react
+    ports:
+      - "3000:3000"
+    depends_on:
+      - server-app
+    networks:
+      - app-network
+    environment:
+      - REACT_APP_API_URL=http://server-app:8080
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  app-network:
+    driver: bridge

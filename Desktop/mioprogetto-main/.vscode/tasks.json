@@ -1,0 +1,23 @@
+/*{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build MySQL C++ App",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "-IC:/mysql-connector-c++-8.0.33-winx64/include",
+        "-LC:/mysql-connector-c++-8.0.33-winx64/lib64",
+        "${file}",
+        "-lmysqlcppconn",
+        "-o",
+        "${fileDirname}/${fileBasenameNoExtension}.exe"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}*/

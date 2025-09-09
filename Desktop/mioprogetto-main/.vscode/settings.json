@@ -1,0 +1,12 @@
+{
+    "files.associations": {
+        "cjson.h": "c"
+    }
+}
+
+/*{
+    "files.associations": {
+        "cjson.h": "c",
+        "utente.h": "c"
+    }
+}*/
