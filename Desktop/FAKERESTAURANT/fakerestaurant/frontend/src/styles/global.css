@@ -1,0 +1,924 @@
+/* === RESET === */
+/** {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f4e7d3; /* beige stile ristorante */
+ /* display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* centra verticalmente */
+/*}
+
+/* === CONTAINER === */
+/*.auth-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.auth-box {
+  background: #fff7ec;
+  padding: 40px;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 14px;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.15);
+  border: 2px solid #d5b894;
+  text-align: center;
+}
+
+/* === TITOLI === */
+/*.auth-title {
+  font-size: 26px;
+  margin-bottom: 20px;
+  color: #633b1b;
+  font-weight: bold;
+}
+
+/* === FORM === */
+/*form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input {
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #c9a986;
+  font-size: 16px;
+  outline: none;
+  background-color: #fff;
+}
+
+input:focus {
+  border-color: #8c5c2c;
+}
+
+/* === BUTTON === */
+/*button {
+  padding: 12px;
+  background-color: #8c5c2c; /* marrone ristorante */
+  /*color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background-color: #633b1b;
+}
+
+/* === ERROR & SUCCESS === */
+/*.auth-error {
+  color: red;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.auth-success {
+  color: green;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* === LINKS === */
+/*.auth-links {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-links a {
+  color: #8c5c2c;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.auth-links a:hover {
+  text-decoration: underline;
+}
+
+/* NAVBAR */
+/*.navbar {
+  width: 100%;
+  background: #b33939;
+  border-bottom: 4px solid #8c2e2e;
+  padding: 12px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.nav-links a:hover {
+  opacity: 0.7;
+}
+
+.logout-btn {
+  background: #e58e26;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  color: white;
+}
+
+.logout-btn:hover {
+  background: #cf7a1e;
+}
+
+@media (max-width: 600px) {
+  .nav-links {
+    gap: 10px;
+  }
+  .nav-logo {
+    font-size: 1.2rem;
+  }
+}
+
+/* 🏠 HOME PAGE */
+/*.page {
+  width: 100%;
+  min-height: 100vh;
+  background: #faf7f1;
+}
+
+.home-hero {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.home-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #8b3a1a;
+  margin-bottom: 10px;
+}
+
+.home-subtitle {
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 40px;
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.home-actions {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* BUTTONS */
+/*.big-btn {
+  background: #d35400;
+  color: white;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+
+
+
+/* =========================
+   PROFILE
+========================= */
+
+/*.profile-container {
+  max-width: 600px;
+  margin: 50px auto;
+  text-align: center;
+}
+
+.profile-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border: 2px solid #e3b9a2;
+}
+
+.profile-card p {
+  font-size: 1.2rem;
+  margin: 15px 0;
+}*/
+
+/* === GOOGLE FONTS === */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+/* === CSS VARIABLES === */
+:root {
+  --red:       #c0392b;
+  --red-dark:  #922b21;
+  --orange:    #e67e22;
+  --orange-dark: #ca6f1e;
+  --beige:     #fdf6ec;
+  --beige-mid: #f5e6ce;
+  --brown:     #7b3f00;
+  --brown-light: #c9a984;
+  --text:      #2c1a0e;
+  --text-soft: #7a5c44;
+  --white:     #ffffff;
+  --shadow:    0 4px 20px rgba(0,0,0,0.12);
+  --radius:    14px;
+}
+
+/* === RESET === */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--beige);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* === CONTAINER === */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ================================
+   NAVBAR
+================================ */
+.navbar {
+  width: 100%;
+  background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+  border-bottom: 4px solid #7b1a1a;
+  padding: 0 32px;
+  height: 62px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1010; /* Alzato a 1010 per passare sopra i pulsanti della mappa */
+  box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+}
+
+.nav-logo {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.6rem;
+  letter-spacing: 0.5px;
+  color: #fff;
+  text-shadow: 1px 2px 4px rgba(0,0,0,0.25);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: rgba(255,255,255,0.92);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 6px 14px;
+  border-radius: 8px;
+  transition: background 0.18s, color 0.18s;
+}
+
+.nav-links a:hover {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+}
+
+.logout-btn {
+  background: var(--orange) !important;
+  border: none !important;
+  padding: 7px 16px !important;
+  border-radius: 8px !important;
+  font-family: 'Nunito', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  cursor: pointer !important;
+  color: white !important;
+  transition: background 0.18s !important;
+}
+
+.logout-btn:hover {
+  background: var(--orange-dark) !important;
+}
+
+@media (max-width: 600px) {
+  .nav-links { gap: 4px; }
+  .nav-logo { font-size: 1.2rem; }
+  .nav-links a { padding: 5px 9px; font-size: 0.85rem; }
+}
+
+/* Fix di sicurezza per i controlli di Leaflet (+ e -) */
+.leaflet-control-container {
+  z-index: 990 !important;
+}
+
+/* ================================
+   AUTH (Login / Register)
+================================ */
+.auth-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--beige);
+  padding: 20px;
+}
+
+.auth-box {
+  background: var(--white);
+  padding: 44px 40px;
+  width: 100%;
+  max-width: 400px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 2px solid var(--beige-mid);
+  text-align: center;
+}
+
+.auth-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2rem;
+  margin-bottom: 24px;
+  color: var(--red);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+input, textarea, select {
+  padding: 11px 14px;
+  border-radius: 9px;
+  border: 2px solid var(--brown-light);
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  outline: none;
+  background: #fff;
+  color: var(--text);
+  transition: border-color 0.18s;
+  width: 100%;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--red);
+}
+
+button {
+  padding: 11px 18px;
+  background: var(--red);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.1s;
+}
+
+button:hover {
+  background: var(--red-dark);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.auth-error {
+  color: #e74c3c;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  background: #fdecea;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.auth-success {
+  color: #27ae60;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  background: #eafaf1;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.auth-links {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-links a {
+  color: var(--red);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: color 0.15s;
+}
+
+.auth-links a:hover {
+  color: var(--red-dark);
+  text-decoration: underline;
+}
+
+/* ================================
+   HOME PAGE
+================================ */
+.page {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--beige);
+}
+
+.home-hero {
+  text-align: center;
+  padding: 70px 20px 80px;
+  max-width: 800px;
+  margin: 0 auto;
+  animation: fadeUp 0.6s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.home-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 3.2rem;
+  color: var(--red);
+  margin-bottom: 14px;
+  text-shadow: 2px 3px 0px rgba(192,57,43,0.15);
+  line-height: 1.1;
+}
+
+.home-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-soft);
+  margin-bottom: 44px;
+  line-height: 1.7;
+  max-width: 580px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.home-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+.btn {
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.97rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.13);
+}
+
+.big-btn {
+  background: var(--red);
+  color: white;
+}
+
+.big-btn:hover {
+  background: var(--red-dark);
+}
+
+.secondary-btn {
+  background: var(--orange);
+  color: white;
+}
+
+.secondary-btn:hover {
+  background: var(--orange-dark);
+}
+
+.profile-btn {
+  background: var(--brown);
+  color: white;
+}
+
+.profile-btn:hover {
+  background: #5a2d00;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 2px solid #e74c3c;
+  color: #e74c3c;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-edit {
+  background: #3498db;
+  color: white;
+  padding: 7px 14px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-edit:hover {
+  background: #2980b9;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.13);
+}
+
+.btn-save {
+  background: #2ecc71;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-save:hover {
+  background: #27ae60;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.13);
+}
+
+.btn-cancel {
+  background: #95a5a6;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-cancel:hover {
+  background: #7f8c8d;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.13);
+}
+
+/* ================================
+   RESTAURANT CARD
+================================ */
+.restaurant-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: 0 3px 14px rgba(0,0,0,0.08);
+  border: 1.5px solid var(--beige-mid);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.13);
+}
+
+/* ================================
+   FORM PAGE (NewRestaurant)
+================================ */
+.form-page-container {
+  max-width: 680px;
+  margin: 40px auto;
+  padding: 0 20px 60px;
+}
+
+.page-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2rem;
+  color: var(--red);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.form-card {
+  background: var(--white);
+  padding: 36px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1.5px solid var(--beige-mid);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--brown);
+}
+
+.selected-position {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  margin-top: 4px;
+}
+
+/* ================================
+   PROFILE — stile caldo/ristorante
+================================ */
+.profile-container {
+  min-height: calc(100vh - 62px);
+  background: linear-gradient(160deg, #fdf0e0 0%, #f5dfc0 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 40px 20px;
+}
+
+.profile-container h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.6rem;
+  color: var(--brown);
+  margin-bottom: 32px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.profile-card {
+  background: var(--white);
+  border: 2px solid var(--beige-mid);
+  border-radius: 20px;
+  padding: 40px 48px;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 8px 32px rgba(123,63,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+  text-align: center;
+  animation: fadeUp 0.5s ease both;
+}
+
+.profile-avatar {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--red), var(--orange));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  margin: 0 auto 24px;
+  box-shadow: 0 4px 20px rgba(192,57,43,0.3);
+}
+
+.profile-username {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2rem;
+  color: var(--red);
+  margin-bottom: 20px;
+}
+
+.profile-stats {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--beige-mid);
+  border-bottom: 1px solid var(--beige-mid);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.stat-value {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.3rem;
+  color: var(--red-dark);
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+.profile-card p, .profile-email-row {
+  font-size: 0.97rem;
+  color: var(--text-soft);
+  margin: 10px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--beige-mid);
+}
+
+.profile-card p:last-child {
+  border-bottom: none;
+}
+
+.profile-card p strong, .profile-email-row strong {
+  color: var(--orange);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.toggle-email-btn {
+  background: transparent;
+  border: 1px solid var(--brown-light);
+  color: var(--brown);
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: 10px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.toggle-email-btn:hover {
+  background: var(--beige-mid);
+  transform: none;
+}
+
+.email-placeholder {
+  letter-spacing: 1px;
+  opacity: 0.6;
+}
+
+.profile-reviews-section {
+  width: 100%;
+  max-width: 460px;
+  margin-top: 32px;
+  animation: fadeUp 0.6s ease both;
+}
+
+.profile-reviews-section h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.2rem;
+  color: var(--brown);
+  margin-bottom: 16px;
+  text-shadow: 1px 1px 0px rgba(255,255,255,0.5);
+}
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+
+/* ================================================================
+   MODIFICATO: POSIZIONAMENTO DEI VOTI IN FONDO A DESTRA (CHIRURGICO)
+=================================================================== */
+
+.review-item {
+  background: var(--white);
+  border: 2px solid var(--beige-mid);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(123,63,0,0.04);
+  
+  /* Spinge il voto in basso a destra senza rompere il testo */
+  position: relative;
+  padding-bottom: 46px; 
+}
+
+/* Questa regola intercetta direttamente il bottone/badge del voto */
+.review-item button, 
+.review-item .vote-badge,
+.review-item [onClick*="Like"],
+.review-item [onClick*="vote"] {
+  position: absolute !important;
+  bottom: 12px !important;
+  right: 16px !important;
+  margin: 0 !important;
+}
+
+/* ================================================================ */
+
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.review-header strong {
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.review-date {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  opacity: 0.8;
+  
+  /* Allinea la data leggermente a sinistra per bilanciare il badge a destra */
+  margin-right: auto;
+  padding-left: 10px;
+}
+
+.review-comment {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  line-height: 1.5;
+  margin: 0;
+}
