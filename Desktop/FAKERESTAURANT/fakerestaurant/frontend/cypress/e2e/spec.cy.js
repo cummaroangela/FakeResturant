@@ -2,20 +2,19 @@
 // 10 Test End-to-End per FakeRestaurant
 
 const BASE_URL = "http://localhost:5173";
-const TEST_EMAIL = "test_e2e@fakerestaurant.com";
+const TIMESTAMP = Date.now();
+const TEST_EMAIL = `test_e2e_${TIMESTAMP}@gmail.com`;
 const TEST_PASSWORD = "password123";
-const TEST_USERNAME = "TestE2E";
+const TEST_USERNAME = `TestE2E_${TIMESTAMP}`;
 
 // ─────────────────────────────────────────────
-// TEST 1 — La pagina di login si carica
+// TEST 1 — La Home è la pagina iniziale (utenti non registrati)
 // ─────────────────────────────────────────────
-describe("Test 1 - Pagina di Login", () => {
-  it("Mostra il form di login con email, password e bottone", () => {
+describe("Test 1 - Home pubblica", () => {
+  it("Mostra la Home come pagina principale, accessibile senza login", () => {
     cy.visit(BASE_URL);
-    cy.contains("Accedi").should("be.visible");
-    cy.get('input[type="email"]').should("be.visible");
-    cy.get('input[type="password"]').should("be.visible");
-    cy.get('button[type="submit"]').should("be.visible");
+    cy.contains("FakeRestaurant").should("be.visible");
+    cy.contains("Esplora Ristoranti").should("be.visible");
   });
 });
 
@@ -23,15 +22,37 @@ describe("Test 1 - Pagina di Login", () => {
 // TEST 2 — Registrazione nuovo utente
 // ─────────────────────────────────────────────
 describe("Test 2 - Registrazione", () => {
-  it("Registra un nuovo utente con successo", () => {
-    // Email unica ad ogni esecuzione per evitare duplicati
-    const uniqueEmail = `test_e2e_${Date.now()}@fakerestaurant.com`;
+  it("Registra un nuovo utente con successo usando un'email valida", () => {
     cy.visit(`${BASE_URL}/register`);
     cy.get('input[placeholder="Nome"]').type(TEST_USERNAME);
-    cy.get('input[type="email"]').type(uniqueEmail);
+    cy.get('input[placeholder*="Email"]').type(TEST_EMAIL);
     cy.get('input[type="password"]').type(TEST_PASSWORD);
     cy.get('button[type="submit"]').click();
     cy.contains("Registrazione completata", { timeout: 5000 }).should("be.visible");
+  });
+
+  it("Mostra errore se l'email non contiene la @", () => {
+    cy.visit(`${BASE_URL}/register`);
+    cy.get('input[placeholder="Nome"]').type("UtenteTest");
+    cy.get('input[placeholder*="Email"]').type("emailinvalida.gmail.com");
+    cy.get('input[type="password"]').type(TEST_PASSWORD);
+    cy.get('button[type="submit"]').click();
+    cy.get(".auth-error", { timeout: 5000 }).should("contain", "@");
+  });
+
+  it("Mostra errore se il dominio email non è consentito", () => {
+    cy.visit(`${BASE_URL}/register`);
+    cy.get('input[placeholder="Nome"]').type("UtenteTest");
+    cy.get('input[placeholder*="Email"]').type(`prova_${TIMESTAMP}@dominioqualsiasi.com`);
+    cy.get('input[type="password"]').type(TEST_PASSWORD);
+    cy.get('button[type="submit"]').click();
+    cy.get(".auth-error", { timeout: 5000 }).should("be.visible");
+  });
+
+  it("Mostra errore se i campi sono vuoti", () => {
+    cy.visit(`${BASE_URL}/register`);
+    cy.get('button[type="submit"]').click();
+    cy.get(".auth-error", { timeout: 5000 }).should("contain", "Compila tutti i campi");
   });
 });
 
@@ -40,11 +61,17 @@ describe("Test 2 - Registrazione", () => {
 // ─────────────────────────────────────────────
 describe("Test 3 - Login con credenziali errate", () => {
   it("Mostra un messaggio di errore con credenziali sbagliate", () => {
-    cy.visit(BASE_URL);
-    cy.get('input[type="email"]').type("sbagliata@email.com");
+    cy.visit(`${BASE_URL}/login`);
+    cy.get('input[placeholder="Email"]').type("sbagliata@gmail.com");
     cy.get('input[type="password"]').type("passwordsbagliata");
     cy.get('button[type="submit"]').click();
     cy.get(".auth-error", { timeout: 5000 }).should("be.visible");
+  });
+
+  it("Mostra errore se i campi sono vuoti", () => {
+    cy.visit(`${BASE_URL}/login`);
+    cy.get('button[type="submit"]').click();
+    cy.get(".auth-error", { timeout: 5000 }).should("contain", "Compila tutti i campi");
   });
 });
 
@@ -53,8 +80,8 @@ describe("Test 3 - Login con credenziali errate", () => {
 // ─────────────────────────────────────────────
 describe("Test 4 - Login corretto", () => {
   it("Effettua il login e reindirizza alla home", () => {
-    cy.visit(BASE_URL);
-    cy.get('input[type="email"]').type(TEST_EMAIL);
+    cy.visit(`${BASE_URL}/login`);
+    cy.get('input[placeholder="Email"]').type(TEST_EMAIL);
     cy.get('input[type="password"]').type(TEST_PASSWORD);
     cy.get('button[type="submit"]').click();
     cy.url({ timeout: 5000 }).should("include", "/home");
@@ -65,10 +92,10 @@ describe("Test 4 - Login corretto", () => {
 // ─────────────────────────────────────────────
 // TEST 5 — La home mostra i bottoni principali
 // ─────────────────────────────────────────────
-describe("Test 5 - Home Page", () => {
+describe("Test 5 - Home Page autenticata", () => {
   beforeEach(() => {
-    cy.visit(BASE_URL);
-    cy.get('input[type="email"]').type(TEST_EMAIL);
+    cy.visit(`${BASE_URL}/login`);
+    cy.get('input[placeholder="Email"]').type(TEST_EMAIL);
     cy.get('input[type="password"]').type(TEST_PASSWORD);
     cy.get('button[type="submit"]').click();
     cy.url({ timeout: 5000 }).should("include", "/home");
@@ -103,14 +130,12 @@ describe("Test 7 - Ricerca Ristoranti", () => {
 });
 
 // ─────────────────────────────────────────────
-// TEST 8 — Creazione nuovo ristorante
+// TEST 8 — Creazione nuovo ristorante + pulizia
 // ─────────────────────────────────────────────
 describe("Test 8 - Creazione Ristorante", () => {
-  let createdRestaurantId = null;
-
   beforeEach(() => {
-    cy.visit(BASE_URL);
-    cy.get('input[type="email"]').type(TEST_EMAIL);
+    cy.visit(`${BASE_URL}/login`);
+    cy.get('input[placeholder="Email"]').type(TEST_EMAIL);
     cy.get('input[type="password"]').type(TEST_PASSWORD);
     cy.get('button[type="submit"]').click();
     cy.url({ timeout: 5000 }).should("include", "/home");
@@ -126,13 +151,10 @@ describe("Test 8 - Creazione Ristorante", () => {
     cy.url({ timeout: 8000 }).should("include", "/restaurant/");
     cy.contains("Ristorante Test E2E").should("be.visible");
 
-    // Salva l'ID del ristorante creato dall'URL
+    // Pulizia: elimina il ristorante appena creato tramite API
     cy.url().then((url) => {
       const id = url.split("/restaurant/")[1];
-      createdRestaurantId = id;
-
-      // Elimina il ristorante appena creato tramite API
-      const token = localStorage.getItem("token");
+      const token = window.localStorage.getItem("token");
       cy.request({
         method: "DELETE",
         url: `http://localhost:5000/api/restaurants/${id}`,
@@ -150,8 +172,8 @@ describe("Test 8 - Creazione Ristorante", () => {
 // ─────────────────────────────────────────────
 describe("Test 9 - Scrittura Recensione", () => {
   beforeEach(() => {
-    cy.visit(BASE_URL);
-    cy.get('input[type="email"]').type(TEST_EMAIL);
+    cy.visit(`${BASE_URL}/login`);
+    cy.get('input[placeholder="Email"]').type(TEST_EMAIL);
     cy.get('input[type="password"]').type(TEST_PASSWORD);
     cy.get('button[type="submit"]').click();
     cy.url({ timeout: 5000 }).should("include", "/home");
@@ -176,17 +198,17 @@ describe("Test 9 - Scrittura Recensione", () => {
 // ─────────────────────────────────────────────
 describe("Test 10 - Logout", () => {
   beforeEach(() => {
-    cy.visit(BASE_URL);
-    cy.get('input[type="email"]').type(TEST_EMAIL);
+    cy.visit(`${BASE_URL}/login`);
+    cy.get('input[placeholder="Email"]').type(TEST_EMAIL);
     cy.get('input[type="password"]').type(TEST_PASSWORD);
     cy.get('button[type="submit"]').click();
     cy.url({ timeout: 5000 }).should("include", "/home");
   });
 
-  it("Effettua il logout e torna alla pagina di login", () => {
+  it("Effettua il logout e torna alla pagina principale (Home pubblica)", () => {
     cy.contains("Logout").click();
     cy.url({ timeout: 3000 }).should("eq", `${BASE_URL}/`);
-    cy.contains("Accedi").should("be.visible");
+    cy.contains("FakeRestaurant").should("be.visible");
   });
 });
 
